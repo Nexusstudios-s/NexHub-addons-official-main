@@ -1,6 +1,6 @@
 # Steam News
 
-The latest news of your games, from their Steam pages, inside Heronite:
+The latest news of your games, from their Steam pages, inside NexHub:
 
 - **On a game's page** (the focus view and the grid's drawer): its latest
   announcements, with the date, the first lines, an "Update" mark on patch
@@ -12,14 +12,14 @@ The latest news of your games, from their Steam pages, inside Heronite:
   the last 7 days by default; beta branches' notes do not count).
 - **In console mode**: "Steam news" on a game's page opens the same news.
 
-It works for games from other stores too, when Heronite matched them to
+It works for games from other stores too, when NexHub matched them to
 their Steam page (the Steam app id the metadata found).
 
 ## How it stays current
 
 A game's page asks Steam when it opens (an installed game's answer is kept
 three hours). The installed games are checked in the background: the first
-run comes 30 minutes after Heronite starts, then one every 30 minutes, up
+run comes 30 minutes after NexHub starts, then one every 30 minutes, up
 to 25 games each, so each game is checked about twice a day. Runs pause
 while you play. A game Steam could not answer for is tried again within
 the hour. "Check now" in the settings checks up to 25 games at once, the
@@ -50,6 +50,6 @@ message), a card badge published as data, a background check and a
 `status` setting bound to published data.
 
 ```sh
-heronite-rs ext check .          # read it as an install does
-heronite-rs --ext-dev .          # run it from this folder
+nexhub ext check .          # read it as an install does
+nexhub --ext-dev .          # run it from this folder
 ```

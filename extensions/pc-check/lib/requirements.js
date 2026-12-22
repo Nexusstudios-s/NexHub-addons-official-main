@@ -8,7 +8,7 @@ const RAW_CHARS = 8000;
 const VALUE_CHARS = 600;
 
 /**
- * What Heronite refuses in a frame: control and invisible characters, and
+ * What NexHub refuses in a frame: control and invisible characters, and
  * half an emoji (a lone surrogate).
  */
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/gu;

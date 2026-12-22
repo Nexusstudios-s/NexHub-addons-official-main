@@ -1,10 +1,10 @@
 # Frosted Glass: frosted glass panels over the game's art, in teal and apricot.
 id = "frosted-glass"
 name = "Frosted Glass"
-version = "1.0.1"
+version = "1.0.2"
 api = 1
 kind = "desktop"
-author = "Heronite"
+author = "NexHub"
 license = "MIT"
 description = "Frosted glass panels float over the game's art. The game page opens with a large banner and the game's logo, and keeps its details in tabs. Teal and apricot, in dark and light."
 tags = ["glass", "calm", "banner", "dark", "light"]

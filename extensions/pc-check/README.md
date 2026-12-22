@@ -1,6 +1,6 @@
 # PC Check
 
-A game's system requirements, from its Steam page, inside Heronite:
+A game's system requirements, from its Steam page, inside NexHub:
 
 - **On a game's page** (the focus view and the grid's drawer): the minimum
   and the recommended requirements (processor, graphics, memory, storage,
@@ -12,14 +12,14 @@ A game's system requirements, from its Steam page, inside Heronite:
 - **In console mode**: "System requirements" on a game's page opens the
   same.
 
-It works for games from other stores too, when Heronite matched them to
+It works for games from other stores too, when NexHub matched them to
 their Steam page (the Steam app id the metadata found).
 
 ## Can this computer run it?
 
-Where Heronite tells extensions what the computer is (its processor,
+Where NexHub tells extensions what the computer is (its processor,
 memory, graphics cards and system: the `system.hardware` permission, in
-the Heronite release after 2.1), PC Check also says whether this computer
+the NexHub release after 2.1), PC Check also says whether this computer
 meets the requirements:
 
 - one line above the requirements: **Runs well on this PC**, **Minimum
@@ -28,8 +28,8 @@ meets the requirements:
 - in the requirements, what this computer falls short of in color, and a
   **This PC** tab with its processor, graphics card, memory and system.
 
-It asks for that permission, and Heronite shows it before it installs:
-"Reads what this computer is". PC Check 1.0.0, for Heronite 2.1 and older,
+It asks for that permission, and NexHub shows it before it installs:
+"Reads what this computer is". PC Check 1.0.0, for NexHub 2.1 and older,
 shows the requirements alone.
 
 The comparison is an estimate. PC Check knows the processors and graphics
@@ -57,12 +57,12 @@ stays in it: it is never sent anywhere.
 ## For extension authors
 
 This is the example of an extension that uses a newer host call where
-Heronite has it and works without it elsewhere: it asks for
+NexHub has it and works without it elsewhere: it asks for
 `system.hardware` once and, when the call is refused, shows what it can
 without it.
 
 ```sh
-heronite-rs ext check .          # read it as an install does
-heronite-rs --ext-dev .          # run it from this folder
+nexhub ext check .          # read it as an install does
+nexhub --ext-dev .          # run it from this folder
 node .tools/test.mjs             # the parser and the comparison, on samples
 ```

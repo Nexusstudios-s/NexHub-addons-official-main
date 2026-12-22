@@ -1,10 +1,10 @@
 # PlayStation Store (unofficial)
 
-A metadata source for Heronite that reads PS4 and PS5 games from the
+A metadata source for NexHub that reads PS4 and PS5 games from the
 PlayStation Store (store.playstation.com). **It is unofficial.** Sony
 offers no API to other apps, so this uses the search the store's own pages
 use, and reads the data its product pages carry. Sony may change or block
-either at any time. Heronite is not affiliated with Sony.
+either at any time. NexHub is not affiliated with Sony.
 
 It is asked as a fallback. That means it is asked only when:
 - no other source found the game for sure;
@@ -47,7 +47,7 @@ It is asked as a fallback. That means it is asked only when:
     the logo, as far as the store has each one.
 - **Settings:**
   - "Store": the country and language of the store. "By the interface
-    language" takes the store of Heronite's language (the United States
+    language" takes the store of NexHub's language (the United States
     for English). A search by hand does not know that language and uses
     the United States store, unless you choose a store. A game already
     matched is read in the store of the setting when that store has it,
@@ -64,20 +64,20 @@ It is asked as a fallback. That means it is asked only when:
     left for later. It is not marked as found in no source, and the
     extension is not stopped.
   - When Sony changes its search or its product pages, every lookup fails
-    and Heronite stops the source ("Stopped after errors") until an update
+    and NexHub stops the source ("Stopped after errors") until an update
     of it is installed.
 - **Needs:** nothing. No account and no key.
 
-Try it, from a checkout of Heronite next to this repository:
+Try it, from a checkout of NexHub next to this repository:
 
 ```sh
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/psn find "God of War Ragnarök"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/psn find "Bloodborne" --platform ps4 --language pt-BR
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/psn search "doom"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/psn fetch en-us/UP9000-CUSA00900_00-BLOODBORNE000000 --set playersScore=true
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/psn find "God of War Ragnarök"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/psn find "Bloodborne" --platform ps4 --language pt-BR
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/psn search "doom"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/psn fetch en-us/UP9000-CUSA00900_00-BLOODBORNE000000 --set playersScore=true
 ```
 
 "PlayStation", "PS4" and "PS5" are trademarks of Sony Interactive
 Entertainment. Product names, descriptions and pictures belong to Sony and
-the games' publishers. Heronite keeps them only in your local library, as
+the games' publishers. NexHub keeps them only in your local library, as
 it does for the other sources.

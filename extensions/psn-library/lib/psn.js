@@ -1,7 +1,7 @@
 // The PlayStation Network as this extension reads it: the requests it
 // makes and what it takes from the answers. Unofficial: these are the
 // addresses the PlayStation App uses, which Sony may change. Nothing here
-// touches Heronite; `main.js` sends the requests and keeps the tokens.
+// touches NexHub; `main.js` sends the requests and keeps the tokens.
 
 const ACCOUNT = "https://ca.account.sony.com/api/authz/v3/oauth";
 const API = "https://m.np.playstation.com/api";
@@ -28,7 +28,7 @@ const form = (fields) =>
 
 /**
  * Asks for a sign-in code with the cookies of the web sign-in, which
- * Heronite keeps and sends by itself (`sessionId`): the answer is a
+ * NexHub keeps and sends by itself (`sessionId`): the answer is a
  * redirect to the app's own address, read and not followed.
  */
 export function authorizeRequest() {
@@ -218,7 +218,7 @@ function json(text) {
   }
 }
 
-/** What Heronite refuses in a text: control and invisible characters, half an emoji. */
+/** What NexHub refuses in a text: control and invisible characters, half an emoji. */
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/gu;
 
 /** `text` on one line, cleaned, in at most `max` characters. */

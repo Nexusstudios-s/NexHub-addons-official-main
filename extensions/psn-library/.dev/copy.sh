@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Writes a copy of the extension that answers from `.dev/fixtures.js` in
 # place of Sony's servers: the same manifest and script, with `lib/http.js`
-# swapped for `.dev/http.js`. For trying it in Heronite without an account.
+# swapped for `.dev/http.js`. For trying it in NexHub without an account.
 #
 #   usage: .dev/copy.sh <out-dir>
-#   then:  heronite-rs --ext-dev <out-dir>
+#   then:  nexhub --ext-dev <out-dir>
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 out=${1:?usage: .dev/copy.sh <out-dir>}

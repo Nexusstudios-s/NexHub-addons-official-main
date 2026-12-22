@@ -3,9 +3,9 @@
 # product pages.
 id = "psn"
 name = "PlayStation Store"
-version = "1.0.0"
+version = "1.0.1"
 api = 1
-author = "Heronite"
+author = "NexHub"
 homepage = "https://store.playstation.com"
 kind = "details"
 description = "Unofficial, not affiliated with Sony: reads the PlayStation Store's search and product pages, which may change or stop. PS4 and PS5 games found by name: description, PlayStation release date, publisher, genres, age rating, and the store's covers, background and logo."

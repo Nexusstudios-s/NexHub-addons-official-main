@@ -17,7 +17,7 @@ const TOKEN = "check-access-token";
 const json = (status, body) => ({ status, headers: { "content-type": "application/json" }, body: JSON.stringify(body), encoding: "utf8" });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Heronite's script engine has no `URL` or `URLSearchParams`: read by hand.
+// NexHub's script engine has no `URL` or `URLSearchParams`: read by hand.
 function parse(address) {
   const m = /^https:\/\/([^/?#]+)([^?#]*)(?:\?([^#]*))?/.exec(String(address));
   if (!m) throw new Error(`not an https address: ${address}`);
@@ -45,7 +45,7 @@ export async function request(_ctx, req) {
 
   if (url.host === "ca.account.sony.com") {
     if (url.pathname.endsWith("/authorize")) {
-      // The session's cookies are Heronite's to send; the script only names it.
+      // The session's cookies are NexHub's to send; the script only names it.
       if (req.sessionId !== "psn" || req.redirect !== "manual") return json(400, { error: "the check expects sessionId and a manual redirect" });
       const location = state.signedIn
         ? "com.scee.psxandroid.scecompcall://redirect/?code=v3.CHECK&cid=00000000-0000-0000-0000-000000000000"

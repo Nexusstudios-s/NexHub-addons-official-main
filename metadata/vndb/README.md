@@ -1,6 +1,6 @@
 # VNDB
 
-A metadata source for Heronite that reads visual novels from VNDB, the
+A metadata source for NexHub that reads visual novels from VNDB, the
 Visual Novel Database (vndb.org), through its public API
 (<https://api.vndb.org/kana>). No key or account.
 
@@ -21,7 +21,7 @@ when the game was already matched with VNDB, or when you ask it by name
   and a screenshot as the background.
 - Adult pictures: VNDB's users vote on how suggestive or violent each
   picture is. A cover or screenshot that VNDB would not show as safe (an
-  average vote above 0.4, or no vote) is flagged adult: Heronite drops it,
+  average vote above 0.4, or no vote) is flagged adult: NexHub drops it,
   and takes the picture from the next source, unless "Allow adult covers"
   is on. The background is the safe landscape screenshot with the most
   votes.
@@ -34,13 +34,13 @@ when the game was already matched with VNDB, or when you ask it by name
   marked as found in no source, and the extension is not stopped.
 - Needs: nothing.
 
-Try it, from a checkout of Heronite next to this repository:
+Try it, from a checkout of NexHub next to this repository:
 
 ```sh
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/vndb find "Steins;Gate"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/vndb search "v2002"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/vndb fetch v97 --set titleOrder=original
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/vndb find "Steins;Gate"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/vndb search "v2002"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/vndb fetch v97 --set titleOrder=original
 ```
 
 VNDB's API is free for non-commercial use; its data is under VNDB's data
-license (<https://vndb.org/d17#4>). Heronite is not affiliated with VNDB.
+license (<https://vndb.org/d17#4>). NexHub is not affiliated with VNDB.

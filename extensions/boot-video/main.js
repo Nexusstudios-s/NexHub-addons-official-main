@@ -1,4 +1,4 @@
-// Boot Video: answers Heronite's boot moment with a full-window overlay
+// Boot Video: answers NexHub's boot moment with a full-window overlay
 // that plays the video chosen for that mode, and closes it when the video
 // ends, cannot play, or is skipped.
 
@@ -7,7 +7,7 @@ async function setting(ctx, key) {
 }
 
 // The video for `mode` ("console" or "desktop"): the file chosen in the
-// settings (a handle Heronite granted); null when none is chosen.
+// settings (a handle NexHub granted); null when none is chosen.
 async function videoFor(ctx, mode) {
   const chosen = await setting(ctx, mode === "console" ? "consoleVideo" : "desktopVideo");
   return chosen ? `handle:${chosen}` : null;
@@ -22,7 +22,7 @@ export async function onSurface({ surface, phase, props, msg }, ctx) {
     const sound = (await setting(ctx, "sound")) !== false;
     return {
       surface: {
-        // Always skippable: a long video never keeps Heronite away.
+        // Always skippable: a long video never keeps NexHub away.
         kind: "overlay",
         dismissible: true,
         // All of the video, with bars where its shape is not the window's.

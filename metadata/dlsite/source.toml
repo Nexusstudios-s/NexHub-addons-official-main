@@ -2,7 +2,7 @@
 # their DLsite product code (RJ01234567) in the game's title or folder name.
 id = "dlsite"
 name = "DLsite"
-version = "1.0.0"
+version = "1.0.1"
 api = 1
 author = "lurebat"
 homepage = "https://www.dlsite.com"

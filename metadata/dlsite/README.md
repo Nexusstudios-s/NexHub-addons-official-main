@@ -1,13 +1,13 @@
 # DLsite (unofficial)
 
-A metadata source for Heronite that reads doujin and indie games from
+A metadata source for NexHub that reads doujin and indie games from
 DLsite (dlsite.com). **It is unofficial.** DLsite offers no API to other
 apps, so this reads the same data DLsite's own product pages load. DLsite
-may change or block it at any time. Heronite is not affiliated with DLsite.
+may change or block it at any time. NexHub is not affiliated with DLsite.
 
 **Maintained by:** lurebat (<https://github.com/lurebat>). Report problems
-on Heronite's issue tracker and mention `@lurebat`. If it stays broken and
-nobody looks after it, it may be dropped from the Heronite list.
+on NexHub's issue tracker and mention `@lurebat`. If it stays broken and
+nobody looks after it, it may be dropped from the NexHub list.
 
 It is asked as a fallback. That means it is asked only when:
 - the game's title or folder has one DLsite product code (even when another
@@ -21,7 +21,7 @@ It is asked as a fallback. That means it is asked only when:
 - **Finds a game:** only by its DLsite product code. A code is `RJ`, `RE`,
   `BJ` or `VJ` followed by 6 to 8 digits, for example `RJ01234567`.
   - The code must be in the game's title or the name of its folder.
-  - Heronite finds it with the manifest's `[ids] pattern` and passes it to
+  - NexHub finds it with the manifest's `[ids] pattern` and passes it to
     the script. A product read by its code is a sure match, even when its
     name is not the game's title.
   - A game with no code, or with two different codes, is not looked up.
@@ -42,7 +42,7 @@ It is asked as a fallback. That means it is asked only when:
   only.
   - Every picture of a product that is not rated for all ages is flagged
     adult. So is a picture of a product with no rating.
-  - Heronite drops a flagged picture, and takes the picture from the next
+  - NexHub drops a flagged picture, and takes the picture from the next
     source, unless "Allow adult covers" is on.
   - The source as a whole is not marked `adult = true`, because the
     contract lets it flag each picture by its product's rating. That keeps
@@ -55,14 +55,14 @@ It is asked as a fallback. That means it is asked only when:
     stopped.
 - **Needs:** nothing. No account and no key.
 
-Try it, from a checkout of Heronite next to this repository:
+Try it, from a checkout of NexHub next to this repository:
 
 ```sh
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/dlsite find "Drago Noka [RJ345679]"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/dlsite search "RJ345679"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/dlsite fetch RJ345679 --language ja
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/dlsite find "Drago Noka [RJ345679]"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/dlsite search "RJ345679"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/dlsite fetch RJ345679 --language ja
 ```
 
 Product names, descriptions and pictures belong to DLsite and the works'
-creators. Heronite keeps them only in your local library, as it does for
+creators. NexHub keeps them only in your local library, as it does for
 the other sources.

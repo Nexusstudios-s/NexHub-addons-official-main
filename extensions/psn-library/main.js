@@ -4,8 +4,8 @@
 // achievements. Read-only: the games are listed (`launch: none`), never
 // started, and nothing is written to the account.
 //
-// Signing in is Sony's own page in a window of Heronite's (`authWebSignIn`):
-// Heronite keeps its cookies and sends them only to Sony's account server,
+// Signing in is Sony's own page in a window of NexHub's (`authWebSignIn`):
+// NexHub keeps its cookies and sends them only to Sony's account server,
 // where the script asks for a token as the PlayStation App does. The script
 // never sees a password or a cookie.
 //
@@ -20,7 +20,7 @@
 //   storage "quota"     { start, used }: requests in the current 15 minutes
 //   data "status"       the "Last sync" line of the settings
 //
-// Limits it keeps to (see Heronite's guide, "Limits"): a call makes at most
+// Limits it keeps to (see NexHub's guide, "Limits"): a call makes at most
 // 32 requests, so a sync reads the games first and then the trophies of a
 // few games, and the next call goes on; a command has 30 seconds and a job
 // 300; Sony allows some 300 requests in 15 minutes.
@@ -28,7 +28,7 @@
 import { request } from "./lib/http.js";
 import * as psn from "./lib/psn.js";
 
-/** Requests one call makes at most (Heronite allows 32). */
+/** Requests one call makes at most (NexHub allows 32). */
 const CALL_REQUESTS = 30;
 /** Requests in Sony's 15 minutes this extension stops at. */
 const QUOTA_MS = 15 * 60e3;
@@ -60,7 +60,7 @@ const TEXT = {
     title: "PlayStation",
     unofficial: "Unofficial and read-only: it reads what the PlayStation App reads, and Sony may change that. Your games are listed here; they are played on the console.",
     signInTitle: "Sign in to PlayStation",
-    signInDetail: "Sony's own sign-in page opens in a window. Heronite keeps the session; this extension never sees your password.",
+    signInDetail: "Sony's own sign-in page opens in a window. NexHub keeps the session; this extension never sees your password.",
     signIn: "Sign in",
     signingIn: "Waiting for the sign-in window…",
     cancelled: "The sign-in window was closed.",
@@ -100,7 +100,7 @@ const TEXT = {
     title: "PlayStation",
     unofficial: "Não oficial e só leitura: lê o que o aplicativo PlayStation lê, e a Sony pode mudar isso. Seus jogos são listados aqui; eles são jogados no console.",
     signInTitle: "Entrar na PlayStation",
-    signInDetail: "A página de login da própria Sony abre em uma janela. O Heronite guarda a sessão; esta extensão nunca vê sua senha.",
+    signInDetail: "A página de login da própria Sony abre em uma janela. O NexHub guarda a sessão; esta extensão nunca vê sua senha.",
     signIn: "Entrar",
     signingIn: "Aguardando a janela de login…",
     cancelled: "A janela de login foi fechada.",
@@ -144,7 +144,7 @@ async function texts(ctx) {
   try {
     language = (await ctx.call("app.info")).language ?? "en";
   } catch {
-    // An older Heronite has no app.info: English.
+    // An older NexHub has no app.info: English.
   }
   return TEXT[language.split("-")[0]] ?? TEXT.en;
 }
@@ -255,7 +255,7 @@ async function accessToken(ctx, net, { fresh = false } = {}) {
 /** Forgets the tokens. The games stay: they are the user's library now. */
 async function signOut(ctx) {
   for (const key of ["access", "refresh"]) await ctx.call("secrets.delete", { key }).catch(() => {});
-  // The window's session is Heronite's to keep: this flag makes the next
+  // The window's session is NexHub's to keep: this flag makes the next
   // sync ask to sign in instead of using it quietly.
   await save(ctx, "auth", { signedOut: true });
   await publishStatus(ctx);
@@ -466,7 +466,7 @@ export async function onEvent({ name }, ctx) {
   if (name === "startup" || name === "settings.changed") await publishStatus(ctx);
 }
 
-// Every few hours while Heronite is open: what was played on the console since.
+// Every few hours while NexHub is open: what was played on the console since.
 export async function backgroundTick(_, ctx) {
   const auth = await load(ctx, "auth", {});
   if (!signedIn(auth) || !(await readSettings(ctx)).background) return { ok: true };

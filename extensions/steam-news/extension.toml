@@ -5,15 +5,15 @@
 api = 1
 id = "steam-news"
 name = "Steam News"
-version = "1.0.2"
-author = "Heronite"
+version = "1.0.3"
+author = "NexHub"
 license = "MIT"
-homepage = "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/steam-news"
+homepage = "https://github.com/Nexusstudios-s/NexHub-addons-official-main/tree/main/extensions/steam-news"
 description = "The latest news and patch notes of your games from Steam, on each game's page, and an \"Updated\" badge on the cards of games patched lately."
 main = "main.js"
 
 # The badges are published again from what was checked before when
-# Heronite starts, and when the settings change.
+# NexHub starts, and when the settings change.
 [activation]
 on = ["startup", "event:settings.changed"]
 

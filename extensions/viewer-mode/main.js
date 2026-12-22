@@ -1,4 +1,4 @@
-// Viewer Mode: the library as a catalogue. While it is on, Heronite hides
+// Viewer Mode: the library as a catalogue. While it is on, NexHub hides
 // Play, Install and (if asked) Uninstall and a few pages, all through
 // `[[contributes.hide]]` entries that read the values published here, and a
 // launch started another way is stopped in `onBeforeLaunch`.
@@ -9,21 +9,21 @@
 //   data "on"        viewer mode is on: Play and Install are hidden
 //   data "uninstall", "downloads", "tools"
 //                    the optional parts, true only while viewer mode is on
-//                    (these four are `sync` keys: Heronite publishes them
+//                    (these four are `sync` keys: NexHub publishes them
 //                    again as it starts, before this script runs)
 //   data "status"    the line at the top of the settings
 
 const TEXT = {
   en: {
     on: "On: Play and Install are hidden. Ctrl+Alt+V turns it off.",
-    off: "Off: Heronite is as usual. Ctrl+Alt+V turns it on.",
+    off: "Off: NexHub is as usual. Ctrl+Alt+V turns it on.",
     turnedOn: "Viewer mode is on: Play and Install are hidden",
     turnedOff: "Viewer mode is off",
     stopped: "viewer mode is on (Ctrl+Alt+V turns it off)",
   },
   pt: {
     on: "Ligado: Jogar e Instalar estão escondidos. Ctrl+Alt+V desliga.",
-    off: "Desligado: o Heronite está como sempre. Ctrl+Alt+V liga.",
+    off: "Desligado: o NexHub está como sempre. Ctrl+Alt+V liga.",
     turnedOn: "Modo visualizador ligado: Jogar e Instalar estão escondidos",
     turnedOff: "Modo visualizador desligado",
     stopped: "o modo visualizador está ligado (Ctrl+Alt+V desliga)",
@@ -36,7 +36,7 @@ async function texts(ctx) {
   try {
     language = (await ctx.call("app.info")).language ?? "en";
   } catch {
-    // An older Heronite has no app.info: English.
+    // An older NexHub has no app.info: English.
   }
   return TEXT[language.split("-")[0]] ?? TEXT.en;
 }
@@ -76,7 +76,7 @@ async function publish(ctx, on) {
   try {
     await ctx.call("data.setMany", { global: values });
   } catch {
-    // An older Heronite has no data.setMany: one value at a time.
+    // An older NexHub has no data.setMany: one value at a time.
     for (const [key, value] of Object.entries(values)) await ctx.call("data.set", { key, value });
   }
 }

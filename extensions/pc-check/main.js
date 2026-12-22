@@ -1,5 +1,5 @@
 // PC Check: a game's system requirements, from its Steam page, on the
-// game's page; and, where Heronite tells extensions what the computer is
+// game's page; and, where NexHub tells extensions what the computer is
 // (`system.hardware`), whether this computer meets them and a resolution
 // to start from.
 //
@@ -9,7 +9,7 @@
 //   storage.game             an installed game's requirements { v, appId,
 //     "requirements"         at, req }, kept a week
 //
-// Limits it keeps to (see Heronite's guide, "Limits"): a widget answers at
+// Limits it keeps to (see NexHub's guide, "Limits"): a widget answers at
 // once (from what is kept, or "reading" while an `http` effect asks Steam);
 // a step of it has 50 ms of work, which reading a block of requirements and
 // comparing a few names takes a small part of.
@@ -55,7 +55,7 @@ async function keep(ctx, gameKey, appId, at, req) {
 // ------------------------------------------------------------- the computer
 
 /**
- * This computer, asked of Heronite once a run: null where Heronite does not
+ * This computer, asked of NexHub once a run: null where NexHub does not
  * tell extensions (before `system.hardware`), or without the permission.
  * Then only the requirements are shown.
  */

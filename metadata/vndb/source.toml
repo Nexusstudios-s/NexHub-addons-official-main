@@ -2,9 +2,9 @@
 # Japanese titles, through VNDB's public API (no key).
 id = "vndb"
 name = "VNDB"
-version = "1.0.0"
+version = "1.0.1"
 api = 1
-author = "Heronite"
+author = "NexHub"
 homepage = "https://vndb.org"
 kind = "details"
 description = "The Visual Novel Database (vndb.org), for visual novels and Japanese titles: found by the Japanese, romaji or English name, or by a VNDB id such as v17. Not affiliated with VNDB."
