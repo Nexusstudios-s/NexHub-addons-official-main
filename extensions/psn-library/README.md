@@ -1,6 +1,6 @@
 # PlayStation Library
 
-The PS4 and PS5 games you played, in your Heronite library beside your
+The PS4 and PS5 games you played, in your NexHub library beside your
 other stores: each with its play time, when you last played it, its
 console and its cover, and its trophies as achievements. Statistics, the
 Timeline, filters and sort orders count them like any other game.
@@ -13,10 +13,10 @@ and nothing is bought, changed or written to your account.
 ## Using it
 
 1. Open **☰ → PlayStation** and press **Sign in**. Sony's own sign-in page
-   opens in a window of Heronite's.
+   opens in a window of NexHub's.
 2. When the window closes, the first sync starts by itself: your games,
    then their trophies, a few games at a time while the page is open.
-3. After that it syncs every few hours while Heronite is open, or when you
+3. After that it syncs every few hours while NexHub is open, or when you
    press **Sync now** (or run "PlayStation: sync library" from the command
    palette).
 
@@ -32,7 +32,7 @@ Store* metadata source (Settings → Metadata → Get more sources).
   bought and never started is not in Sony's list, nor are PS3 and Vita
   games.
 - **Trophies**: shown where the game has no achievements of its own in
-  Heronite, marked "Imported · PlayStation Library", with their grade
+  NexHub, marked "Imported · PlayStation Library", with their grade
   (platinum, gold, silver, bronze), rarity and date. A game takes two or
   three requests and Sony allows some 300 in 15 minutes, so a large
   library's trophies arrive over a few syncs. A game is read again once it
@@ -44,7 +44,7 @@ Store* metadata source (Settings → Metadata → Get more sources).
 
 - It connects only to `ca.account.sony.com` (the sign-in's token) and
   `m.np.playstation.com` (the lists of games and trophies).
-- The sign-in happens on Sony's page. Heronite keeps that page's cookies
+- The sign-in happens on Sony's page. NexHub keeps that page's cookies
   and sends them only to `ca.account.sony.com`; the extension never sees
   your password or a cookie. The tokens it gets are kept in the system's
   keyring.
@@ -54,7 +54,7 @@ Store* metadata source (Settings → Metadata → Get more sources).
 
 ## For extension authors
 
-A store extension end to end: a web sign-in whose session Heronite keeps
+A store extension end to end: a web sign-in whose session NexHub keeps
 (`[permissions.auth] web_login`, the `authWebSignIn` effect), a code read
 from a redirect that is not followed (`redirect: "manual"`), tokens in the
 keyring (`secrets.*`), `store.sync` with `launch: none` and a console's
@@ -63,8 +63,8 @@ keyring (`secrets.*`), `store.sync` with `launch: none` and a console's
 and work split to fit a call's 32 requests.
 
 ```sh
-heronite-rs ext check .          # read it as an install does
-heronite-rs --ext-dev .          # run it from this folder
+nexhub ext check .          # read it as an install does
+nexhub --ext-dev .          # run it from this folder
 node .dev/check.mjs              # its handlers against recorded answers
 ```
 

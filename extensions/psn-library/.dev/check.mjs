@@ -1,10 +1,10 @@
 // Runs the extension's handlers in Node against `.dev/http.js` (Sony's
-// answers from `fixtures.js`) and a stand-in for Heronite's host calls:
+// answers from `fixtures.js`) and a stand-in for NexHub's host calls:
 //
 //   node .dev/check.mjs
 //
-// It checks what the extension asks of Sony and what it gives Heronite
-// (`store.sync`, `games.setAchievements`), not Heronite itself.
+// It checks what the extension asks of Sony and what it gives NexHub
+// (`store.sync`, `games.setAchievements`), not NexHub itself.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -22,7 +22,7 @@ const psn = await load("lib/psn.js");
 const http = await load("lib/http.js");
 const { TITLES, TROPHY_SETS } = await load("lib/fixtures.js");
 
-/** Heronite's side of `ctx.call`, kept in memory. */
+/** NexHub's side of `ctx.call`, kept in memory. */
 function host({ settings = {}, language = "en" } = {}) {
   const h = { storage: new Map(), secrets: new Map(), data: new Map(), synced: [], achievements: new Map(), notes: [], logs: [], calls: [] };
   h.ctx = {
@@ -85,7 +85,7 @@ test("durations and dates are read as the library takes them", () => {
   assert.equal(psn.pastDate("yesterday"), null);
 });
 
-test("a text is cleaned of what Heronite refuses, and cut", () => {
+test("a text is cleaned of what NexHub refuses, and cut", () => {
   assert.equal(psn.clean("  Marvel​’s\nSpider-Man 2 ", 200), "Marvel ’s Spider-Man 2");
   assert.equal(Array.from(psn.clean("x".repeat(500), 120)).length, 120);
 });

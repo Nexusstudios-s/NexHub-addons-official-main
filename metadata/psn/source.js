@@ -17,7 +17,7 @@
 // (`ctx.unreachable`): the game is asked again later, and the extension is
 // not stopped for it. When the search no longer knows the query, or a
 // product's page no longer carries its data, Sony changed them: that is an
-// error, so that Heronite stops the extension and shows why, until an
+// error, so that NexHub stops the extension and shows why, until an
 // update follows the change.
 
 const SEARCH = "https://web.np.playstation.com/api/graphql/v1/op";
@@ -45,7 +45,7 @@ const GAMES = ["FULL_GAME", "PREMIUM_EDITION", "GAME_BUNDLE"];
 const PLATFORMS = { PS4: "PlayStation 4", PS5: "PlayStation 5" };
 // A library platform as the store names it.
 const STORE_PLATFORM = { sony_playstation4: "PS4" };
-// The rating boards, as the store names them and as Heronite does.
+// The rating boards, as the store names them and as NexHub does.
 const BOARDS = { ESRB: "esrb", PEGI: "pegi", USK: "usk", CLASSIND: "classind", CERO: "cero", ACB: "acb", OFLCAU: "acb", GRAC: "grac", SKOREA: "grac" };
 const ESRB = [
   [/EVERYONE_?10/, "E10+"], [/EARLY/, "EC"], [/EVERYONE/, "E"], [/TEEN/, "T"], [/MATURE/, "M"], [/ADULT/, "AO"], [/PENDING/, "RP"],
@@ -272,7 +272,7 @@ function day(stamp, loc) {
 }
 
 // The store's rating ("ESRB_MATURE_17", "PEGI_18", "CLASSIND_LIVRE") as
-// Heronite's; a store with no board gives "GENERIC_7", left out.
+// NexHub's; a store with no board gives "GENERIC_7", left out.
 function ageRatings(rating) {
   const m = /^([A-Z]+)_(.+)$/.exec(String((rating && rating.name) || ""));
   const system = m && BOARDS[m[1]];

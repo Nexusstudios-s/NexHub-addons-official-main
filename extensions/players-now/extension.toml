@@ -4,10 +4,10 @@
 api = 1
 id = "players-now"
 name = "Players Now"
-version = "1.0.0"
-author = "Heronite"
+version = "1.0.1"
+author = "NexHub"
 license = "MIT"
-homepage = "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/players-now"
+homepage = "https://github.com/Nexusstudios-s/NexHub-addons-official-main/tree/main/extensions/players-now"
 description = "How many people are playing a game on Steam right now, on the game's page."
 main = "main.js"
 

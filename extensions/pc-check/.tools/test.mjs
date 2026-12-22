@@ -216,7 +216,7 @@ test("the widget, with and without the computer", async () => {
     return (await onSurface({ surface: "requirements", phase: "message", state: opened.state, msg }, ctx)).surface.body;
   };
 
-  // Today's Heronite: the requirements alone.
+  // Today's NexHub: the requirements alone.
   const plain = await run("plain", null);
   assert.deepEqual(
     plain.map((n) => n.type),

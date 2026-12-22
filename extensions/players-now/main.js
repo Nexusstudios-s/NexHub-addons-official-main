@@ -3,7 +3,7 @@
 // app id.
 //
 // Nothing is written to disk: the last answers stay in memory for up to
-// five minutes while the extension runs (Heronite stops it after about a
+// five minutes while the extension runs (NexHub stops it after about a
 // minute with nothing to do), so going back and forth between games does
 // not ask Steam again each time.
 // A game with no Steam app id, or one Steam keeps no count for (a tool, an

@@ -3,15 +3,15 @@
 # Only Steam app ids are sent, to Steam's public store API; no account, no
 # key. What it reads of the computer never leaves it.
 #
-# Needs the Heronite release after 2.1 ([permissions.system]); 1.0.0 is
+# Needs the NexHub release after 2.1 ([permissions.system]); 1.0.0 is
 # the version for older ones.
 api = 1
 id = "pc-check"
 name = "PC Check"
-version = "1.1.0"
-author = "Heronite"
+version = "1.1.1"
+author = "NexHub"
 license = "MIT"
-homepage = "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/pc-check"
+homepage = "https://github.com/Nexusstudios-s/NexHub-addons-official-main/tree/main/extensions/pc-check"
 description = "A game's system requirements from its Steam page, on the game's page, and whether this computer meets them, with a resolution to start from."
 main = "main.js"
 

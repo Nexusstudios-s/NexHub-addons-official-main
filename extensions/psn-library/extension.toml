@@ -5,15 +5,15 @@
 api = 1
 id = "psn-library"
 name = "PlayStation Library"
-version = "1.0.0"
-author = "Heronite"
+version = "1.0.1"
+author = "NexHub"
 license = "MIT"
-homepage = "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/psn-library"
+homepage = "https://github.com/Nexusstudios-s/NexHub-addons-official-main/tree/main/extensions/psn-library"
 description = "Unofficial, not affiliated with Sony: the PS4 and PS5 games you played, with their play time, last play and trophies, in your library. Read-only: the games are listed, not started."
 main = "main.js"
 
 # The line under "Last sync" in the settings is published again when
-# Heronite starts, and when the settings change.
+# NexHub starts, and when the settings change.
 [activation]
 on = ["startup", "event:settings.changed"]
 
@@ -27,8 +27,8 @@ rate = "1/s"
 [permissions.auth]
 # The tokens the sign-in gives, kept in the system's keyring.
 secrets = true
-# Sony's own sign-in page, in a window of Heronite's: its cookies stay with
-# Heronite and go only to `session_for`. The script never sees a password
+# Sony's own sign-in page, in a window of NexHub's: its cookies stay with
+# NexHub and go only to `session_for`. The script never sees a password
 # or a cookie.
 web_login = [
   { id = "psn", start = "https://web.np.playstation.com/api/session/v1/signin?redirect_uri=https%3A%2F%2Fio.playstation.com%2Fcentral%2Fauth%2Flogin%3FpostSignInURL%3Dhttps%3A%2F%2Fwww.playstation.com%2F%26cancelURL%3Dhttps%3A%2F%2Fwww.playstation.com%2F&smcid=web%3Apdc", done = "https://www.playstation.com/", session_for = "ca.account.sony.com" },
@@ -95,7 +95,7 @@ default = true
 key = "background"
 type = "switch"
 label = "Sync by itself every few hours"
-help = "While Heronite is open. Off: only when you ask."
+help = "While NexHub is open. Off: only when you ask."
 default = true
 
 [translations.pt-BR]
@@ -107,4 +107,4 @@ default = true
 "Bring the trophies" = "Trazer os troféus"
 "As achievements of each game. A game takes two or three requests, so a large library is read a few games at a time." = "Como conquistas de cada jogo. Um jogo leva duas ou três requisições, então uma biblioteca grande é lida aos poucos."
 "Sync by itself every few hours" = "Sincronizar sozinho a cada poucas horas"
-"While Heronite is open. Off: only when you ask." = "Enquanto o Heronite está aberto. Desligado: só quando você pedir."
+"While NexHub is open. Off: only when you ask." = "Enquanto o NexHub está aberto. Desligado: só quando você pedir."

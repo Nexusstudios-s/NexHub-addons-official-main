@@ -1,6 +1,6 @@
 # Wikipedia
 
-A metadata source for Heronite that takes a game's description from its
+A metadata source for NexHub that takes a game's description from its
 Wikipedia article: the lead (the first paragraphs), in the interface's
 language when Wikipedia has the article in it, else in English. The release
 year comes from the article's short description ("2011 video game").
@@ -16,11 +16,11 @@ for sure, or when the user asks it by name.
   interface's language), at most 5 requests a second.
 - Needs: nothing.
 
-Try it, from a checkout of Heronite next to this repository:
+Try it, from a checkout of NexHub next to this repository:
 
 ```sh
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/wikipedia find "Portal 2"
-cargo run -p heronite-metadata-ext --example run -- ../heronite-addons-official/metadata/wikipedia find "Portal 2" --language pt-BR
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/wikipedia find "Portal 2"
+cargo run -p heronite-metadata-ext --example run -- ../NexHub-addons-official-main/metadata/wikipedia find "Portal 2" --language pt-BR
 ```
 
 Text from Wikipedia is under CC BY-SA 4.0.

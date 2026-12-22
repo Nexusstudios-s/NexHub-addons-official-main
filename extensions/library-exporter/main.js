@@ -2,7 +2,7 @@
 // (read in pages) written as CSV, JSON or HTML and saved where the user
 // chooses. Nothing is sent anywhere.
 //
-// A dialog's turn has 50 ms of work (Heronite's guide, "Limits"): the work
+// A dialog's turn has 50 ms of work (NexHub's guide, "Limits"): the work
 // is done in slices of a few milliseconds with a pause between them. Each
 // game becomes its line of the file as it is read (only text is kept, not
 // the games); the lines are put in order by title, joined a slice at a
@@ -23,7 +23,7 @@ const RUN = 20000;
 const NOT_PLAYED = "not-played";
 /**
  * The most text a host call carries, so the most `files.saveAs` saves
- * (Heronite's guide, "Limits"): 8 MiB, of UTF-8.
+ * (NexHub's guide, "Limits"): 8 MiB, of UTF-8.
  */
 const MAX_SAVE = 8 * 1024 * 1024;
 const FORMATS = {
@@ -33,7 +33,7 @@ const FORMATS = {
 };
 const PROJECTION = ["status", "categories", "platforms", "rating", "playtimeMins"];
 /**
- * A game's store as Heronite's Store filter names it. Heronite gives the
+ * A game's store as NexHub's Store filter names it. NexHub gives the
  * game's source (where it was imported from) or, without one, its runner
  * (legendary, gog, nile, sideload, zoom); a store extension's games
  * (`ext:<store>`) and anything else are shown as they are.
@@ -230,7 +230,7 @@ async function readLines(filter, line, ctx) {
   return { lines, keys, hours: Math.round(played) };
 }
 
-/** A game as it is written, as Heronite shows it. */
+/** A game as it is written, as NexHub shows it. */
 function rowOf(g, statuses) {
   // A game with no status, or one no longer defined, is "Not Played".
   const statusId = g.status && statuses.has(g.status) ? g.status : NOT_PLAYED;
@@ -329,7 +329,7 @@ async function exportNow(s, ctx) {
   parts = null;
   await pause();
   const saved = await ctx.call("files.saveAs", {
-    suggestedName: `heronite-library-${day}.${FORMATS[s.format].ext}`,
+    suggestedName: `nexhub-library-${day}.${FORMATS[s.format].ext}`,
     text,
     filters: [FORMATS[s.format].ext],
   });
@@ -416,7 +416,7 @@ function htmlFile(body, { count, hours, day }) {
   }
 </style></head><body>
 <h1>My game library</h1>
-<p>${count} games · ${hours} hours played · exported ${esc(day)} from Heronite</p>
+<p>${count} games · ${hours} hours played · exported ${esc(day)} from NexHub</p>
 <table><thead><tr>${head}</tr></thead><tbody>
 `;
   return [top, ...body, "</tbody></table>\n</body></html>\n"];

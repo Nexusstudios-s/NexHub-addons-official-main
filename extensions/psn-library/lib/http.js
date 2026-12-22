@@ -1,4 +1,4 @@
-// The one place a request leaves the extension: Heronite sends it, to the
+// The one place a request leaves the extension: NexHub sends it, to the
 // hosts the manifest lists only. (The checks in `.dev/` swap this module for
 // one that answers from recorded data.)
 

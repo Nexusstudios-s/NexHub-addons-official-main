@@ -1,18 +1,18 @@
-# Viewer Mode: Heronite as a catalogue of the games you own, with nothing to
+# Viewer Mode: NexHub as a catalogue of the games you own, with nothing to
 # press by mistake. While it is on, Play, Install and Uninstall are gone
 # from every screen, and a launch started another way is stopped. Nothing is
 # read from the library and nothing leaves the computer.
 api = 1
 id = "viewer-mode"
 name = "Viewer Mode"
-version = "1.0.0"
-author = "Heronite"
+version = "1.0.1"
+author = "NexHub"
 license = "MIT"
-homepage = "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/viewer-mode"
+homepage = "https://github.com/Nexusstudios-s/NexHub-addons-official-main/tree/main/extensions/viewer-mode"
 description = "Shows your library without Play, Install or Uninstall: a catalogue of the games you own, for a computer you do not play on. A shortcut turns it on and off."
 main = "main.js"
 
-# What is hidden is published again when Heronite starts, and when the
+# What is hidden is published again when NexHub starts, and when the
 # settings change.
 [activation]
 on = ["startup", "event:settings.changed"]
@@ -25,7 +25,7 @@ hook = true
 veto = true
 
 # Whether viewer mode is on, and which of its optional parts are hidden.
-# `sync`: Heronite keeps them and publishes them again as it starts, before
+# `sync`: NexHub keeps them and publishes them again as it starts, before
 # this script runs (`startup` comes 20 seconds after the library), so Play
 # is hidden from the first frame.
 [[data]]

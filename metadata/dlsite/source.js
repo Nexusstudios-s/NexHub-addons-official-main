@@ -18,7 +18,7 @@
 //
 // Adult pictures: DLsite rates each product (`age_category`: 1 all ages,
 // 2 R-15, 3 adult only). Every picture of a product not rated for all ages
-// (or whose rating is missing) is flagged adult, so Heronite drops it unless
+// (or whose rating is missing) is flagged adult, so NexHub drops it unless
 // the user allows adult covers. Its genre tags are taken only for products
 // rated for all ages.
 

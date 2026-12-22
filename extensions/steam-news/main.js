@@ -12,7 +12,7 @@
 //   data "updated"       a game's badge (published again at every start)
 //   data "status"        the "Last check" line of the settings
 //
-// Limits it keeps to (see Heronite's guide, "Limits"): a widget's step has
+// Limits it keeps to (see NexHub's guide, "Limits"): a widget's step has
 // 50 ms of work, so a post is cut before it is cleaned; a call has 32
 // requests, so a check asks at most PER_CALL games.
 
@@ -98,7 +98,7 @@ const TAG = /\[\/?(?:b|i|u|s|strike|spoiler|noparse|url|img|h[1-6]|list|olist|\*
 /** Where a paragraph, a heading or a list item ends. */
 const BREAK = /\[\/?(?:p|\*|h[1-6]|list|olist|quote|code|table|tr)\]|\[hr\]|<\/?(?:p|li|ul|ol|h[1-6]|div)>|<br\s*\/?>/gi;
 /**
- * What Heronite refuses in a frame: control and invisible characters, and
+ * What NexHub refuses in a frame: control and invisible characters, and
  * half an emoji (a lone surrogate, as a raw cut may leave).
  */
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/gu;
@@ -213,7 +213,7 @@ async function publishStatus(ctx, checks, s, now, failed = 0) {
     value =
       tried > 0
         ? { tone: "neutral", text: `${games} on Steam could not be reached; ${tried === 1 ? "it is" : "they are"} tried again within the hour.` }
-        : { tone: "neutral", text: "Not checked yet: installed games are checked a few at a time, starting 30 minutes after Heronite starts." };
+        : { tone: "neutral", text: "Not checked yet: installed games are checked a few at a time, starting 30 minutes after NexHub starts." };
   } else {
     const updated = all.filter((c) => recent(c.last, s.days, now)).length;
     const games = all.length === 1 ? "1 installed game" : `${all.length} installed games`;

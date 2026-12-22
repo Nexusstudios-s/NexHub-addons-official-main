@@ -1,6 +1,6 @@
 # Library Exporter
 
-Exports your Heronite library to a file saved where you choose:
+Exports your NexHub library to a file saved where you choose:
 
 - **CSV**: opens in any spreadsheet program (Excel, LibreOffice, Google Sheets).
 - **JSON**: for other programs and scripts.
@@ -20,8 +20,8 @@ The CSV file is comma-separated: a spreadsheet set to a language that uses
 A title that would read as a formula there (starting with `=`, `+`, `-`,
 `@`, a tab or a carriage return) is kept as text.
 
-Stores are named as in Heronite's Store filter (Epic Games, Amazon Games,
-Added manually...); one it does not know is written as Heronite names it in
+Stores are named as in NexHub's Store filter (Epic Games, Amazon Games,
+Added manually...); one it does not know is written as NexHub names it in
 the library (a store extension's games, for one, as `ext:<store>`).
 
 ## Settings
@@ -36,14 +36,14 @@ the library (a store extension's games, for one, as `ext:<store>`).
 It reads your games and how long you played them, and saves one file where
 you choose each time. It uses no network: nothing leaves your computer. It
 asks for 64 MB of memory, so a large library exports in one go, without
-slowing Heronite.
+slowing NexHub.
 
-One file holds up to 8 MB, which Heronite saves at a time: about 30,000
+One file holds up to 8 MB, which NexHub saves at a time: about 30,000
 games as JSON, 45,000 as HTML and 80,000 as CSV (fewer with long titles or
 many categories). A library past that is told so, not half saved; CSV, or
 only the installed games, may still fit.
 
 ```sh
-heronite-rs ext check .          # read it as an install does
-heronite-rs --ext-dev .          # run it from this folder
+nexhub ext check .          # read it as an install does
+nexhub --ext-dev .          # run it from this folder
 ```

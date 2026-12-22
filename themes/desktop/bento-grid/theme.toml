@@ -1,10 +1,10 @@
 # Bento Grid: the game page as a grid of tiles, in graphite and lime.
 id = "bento-grid"
 name = "Bento Grid"
-version = "1.0.1"
+version = "1.0.2"
 api = 1
 kind = "desktop"
-author = "Heronite"
+author = "NexHub"
 license = "MIT"
 description = "The game page as a grid of tiles: the cover, the title and Play, the quick facts, the details and the screenshots each get their own box. Graphite and lime, in dark and light."
 tags = ["tiles", "grid", "bold", "dark", "light"]
